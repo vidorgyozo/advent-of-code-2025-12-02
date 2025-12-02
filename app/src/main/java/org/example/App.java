@@ -4,48 +4,34 @@
 package org.example;
 
 import java.io.BufferedReader;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 
 public class App {
     public String getGreeting() {
         return "Hello World!";
     }
 
-    public static void main(String[] args) throws IOException {
-        InputStream fis = App.class.getResourceAsStream("/input.txt");
-        InputStreamReader isr = new InputStreamReader(fis);
-        BufferedReader br = new BufferedReader(isr);
-        String line = br.readLine();
-        String[] ranges = line.split(",");
-        System.out.println(Arrays.toString(ranges));
+    public static void main(final String[] args) throws IOException {
+        final InputStream fis = App.class.getResourceAsStream("/input.txt");
+        final InputStreamReader isr = new InputStreamReader(fis);
+        final BufferedReader br = new BufferedReader(isr);
+        final String line = br.readLine();
+        final String[] ranges = line.split(",");
         long invalidSum = 0;
-        for(String range : ranges) {
-            String[] rangeParams = range.split("-");
-            int from = Integer.parseInt(rangeParams[0]);
-            int to = Integer.parseInt(rangeParams[1]);
-            for(int i=from;i<=to;i++) {
-                Map<Character, Integer> digits = new HashMap();
-                String currentNumber = String.valueOf(i);
-                char[] digitsArray = currentNumber.toCharArray();
-                for(int j=0;j<digitsArray.length;j++) {
-                    digits.put(digitsArray[j], digits.getOrDefault(digitsArray[j], 0) + 1);
-                }
-                boolean invalid = true;
-                for(Integer digitCount : digits.values()) {
-                    if(digitCount % 2 != 0) {
-                        invalid = false;
+        for (final String range : ranges) {
+            final String[] rangeParams = range.split("-");
+            final long from = Long.parseLong(rangeParams[0]);
+            final long to = Long.parseLong(rangeParams[1]);
+            for (long i = from; i <= to; i++) {
+                final String currentNumber = String.valueOf(i);
+                if (currentNumber.length() % 2 == 0) {
+                    final String firstHalf = currentNumber.substring(0, currentNumber.length() / 2);
+                    final String secondHalf = currentNumber.substring(currentNumber.length() / 2);
+                    if (firstHalf.equals(secondHalf)) {
+                        invalidSum += i;
                     }
-                }
-                if(invalid) {
-                    //System.out.println("In range: " + range);
-                    //System.out.println("Invalid number: " + i);
-                    invalidSum += i;
                 }
             }
         }
