@@ -26,11 +26,23 @@ public class App {
             final long to = Long.parseLong(rangeParams[1]);
             for (long i = from; i <= to; i++) {
                 final String currentNumber = String.valueOf(i);
-                if (currentNumber.length() % 2 == 0) {
-                    final String firstHalf = currentNumber.substring(0, currentNumber.length() / 2);
-                    final String secondHalf = currentNumber.substring(currentNumber.length() / 2);
-                    if (firstHalf.equals(secondHalf)) {
-                        invalidSum += i;
+                for (int j = 1; j <= currentNumber.length() / 2; j++) {
+                    if (currentNumber.length() % j == 0) {
+                        boolean invalid = true;
+                        final String sequence = currentNumber.substring(0, j);
+                        for (int k = j; k+j <= currentNumber.length(); k+=j) {
+                            final String sequenceCheck = currentNumber.substring(k, k+j);
+                            if (!sequence.equals(sequenceCheck)) {
+                                invalid = false;
+                                break;
+                            }
+                        }
+                        if (invalid) {
+                            //System.out.println("In range: " + range);
+                            //System.out.println("Invalid number: " + i);
+                            invalidSum += i;
+                            break;
+                        }
                     }
                 }
             }
